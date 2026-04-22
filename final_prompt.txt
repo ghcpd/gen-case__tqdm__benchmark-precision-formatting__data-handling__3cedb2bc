@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_gen-case__tqdm__benchmark-precision-formatting__data-handling__3cedb2bc_goldeneye_yorfxuud/repo  (read & edit files here)
+- Docker container: bugbash-cac6f3f3  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Progress bar number formatting changed after upgrade
+
+Hi, I just updated tqdm to the latest version and noticed that the numbers displayed in my progress bars look different than before. I use `unit_scale=True` for tracking file downloads and the counters now show extra decimal digits that weren't there before.
+
+For example, when downloading a batch of 99 files, the progress bar used to show something compact like `1/99.0` for the count, but now it seems to display more digits — something like `1/99.00`. My terminal logging script that parses tqdm output is now breaking because the line lengths changed and my regex doesn't match anymore.
+
+I also noticed it with larger numbers — values like download speeds that used to show something like `12.3MB/s` now seem to have an extra digit tacked on. It makes the progress bar wider than my terminal width in some cases and the bar starts wrapping to the next line, which looks messy.
+
+I'm using tqdm in a Docker container with Python 3.8, not sure if that matters. I haven't changed anything in my code — just bumped the tqdm version. My setup is pretty standard, just wrapping an iterable with `tqdm(files, unit_scale=True)` and letting it do its thing.
+
+Maybe this is related to some locale or encoding change? Or maybe a dependency got updated that changed how Python formats floating point numbers? I noticed there was a recent Python micro release on our CI image, could that have affected it?
+
+This is causing issues in our CI pipeline because we have log monitors that check the progress output format. Would appreciate if someone could look into this. Happy to provide more details if needed.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-cac6f3f3 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__tqdm__benchmark-precision-formatting__data-handling__3cedb2bc_goldeneye_yorfxuud/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-cac6f3f3 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_si_format tests/tests_tqdm.py::test_wrapattr -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__tqdm__benchmark-precision-formatting__data-handling__3cedb2bc_goldeneye_yorfxuud/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__tqdm__benchmark-precision-formatting__data-handling__3cedb2bc_goldeneye_yorfxuud/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-cac6f3f3 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_si_format tests/tests_tqdm.py::test_wrapattr -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__tqdm__benchmark-precision-formatting__data-handling__3cedb2bc_goldeneye_yorfxuud/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

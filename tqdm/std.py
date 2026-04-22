@@ -396,10 +396,10 @@ class tqdm(Comparable):
             final_unit = 'Y'
         for unit in units:
             if abs(num) < 999.5:
-                if abs(num) < 99.995:
+                if abs(num) < 99.95:
                     if abs(num) < 9.995:
                         return f'{num:1.2f}{unit}{suffix}'
-                    return f'{num:2.2f}{unit}{suffix}'
+                    return f'{num:2.1f}{unit}{suffix}'
                 return f'{num:3.0f}{unit}{suffix}'
             num /= divisor
         return f'{num:3.1f}{final_unit}{suffix}'

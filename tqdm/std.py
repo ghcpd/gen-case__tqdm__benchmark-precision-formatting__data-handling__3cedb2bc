@@ -399,7 +399,7 @@ class tqdm(Comparable):
                 if abs(num) < 99.995:
                     if abs(num) < 9.995:
                         return f'{num:1.2f}{unit}{suffix}'
-                    return f'{num:2.2f}{unit}{suffix}'
+                    return f'{num:3.1f}{unit}{suffix}'
                 return f'{num:3.0f}{unit}{suffix}'
             num /= divisor
         return f'{num:3.1f}{final_unit}{suffix}'
